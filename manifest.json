@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AI阅读助手",
+  "version": "1.0",
+  "description": "划词右键调用AI解释，悬浮窗内追问，不打断阅读体验",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI阅读助手"
+  }
+}

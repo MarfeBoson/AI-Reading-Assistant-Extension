@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 300px; padding: 14px; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 13px; color: #333; }
+    h3 { margin: 0 0 10px; font-size: 14px; color: #1a1a2e; }
+    h4 { margin: 12px 0 6px; font-size: 12px; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+    label { display: block; margin-bottom: 4px; font-size: 11px; color: #888; }
+    input, textarea { width: 100%; padding: 7px 9px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; box-sizing: border-box; outline: none; font-family: inherit; }
+    input:focus, textarea:focus { border-color: #1a1a2e; }
+    button { margin-top: 8px; width: 100%; padding: 7px; background: #1a1a2e; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    button:hover { opacity: 0.85; }
+    .tip { margin-top: 8px; font-size: 10px; color: #aaa; line-height: 1.5; }
+    .saved { color: #27ae60; font-size: 11px; margin-top: 4px; display: none; }
+    .error { color: #e74c3c; font-size: 11px; margin-top: 4px; display: none; }
+    .template-item { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f0f0f0; font-size: 11px; color: #555; gap: 6px; }
+    .template-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .del-btn { background: none; border: none; color: #ccc; cursor: pointer; font-size: 12px; padding: 0 4px; margin: 0; width: auto; }
+    .del-btn:hover { color: #e74c3c; }
+    #add-template { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h3>AI 阅读助手设置</h3>
+  <label>DeepSeek API Key</label>
+  <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx">
+  <button id="save">保存 Key</button>
+  <div class="saved" id="saved-tip">✓ 已保存</div>
+  <div class="error" id="error-tip">保存失败，请重试</div>
+
+  <h4>提问模板管理</h4>
+  <div id="template-list"></div>
+  <textarea id="new-template" placeholder="添加新模板..." rows="2" style="margin-top:8px;"></textarea>
+  <button id="add-template">添加模板</button>
+
+  <div class="tip">选中文字后右键选择「AI 解释选中内容」即可使用。</div>
+  <script src="popup.js"></script>
+</body>
+</html>
