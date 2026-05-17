@@ -2,12 +2,13 @@
   background: #ffffff;
   border: 1px solid #e0e0e0;
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px;
   display: flex;
   flex-direction: column;
   overflow: visible;
+  position: relative;
 }
 
 .ai-float-header {
@@ -16,22 +17,15 @@
   align-items: center;
   padding: 10px 14px;
   background: #1a1a2e;
-  border-radius: 12px 12px 0 0;
   color: white;
   cursor: move;
   user-select: none;
+  border-radius: 12px 12px 0 0;
 }
 
-.ai-float-title {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
+.ai-float-title { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
 
-.ai-float-actions {
-  display: flex;
-  gap: 6px;
-}
+.ai-float-actions { display: flex; gap: 4px; }
 
 .ai-float-actions button {
   background: transparent;
@@ -43,11 +37,7 @@
   border-radius: 4px;
   transition: background 0.2s;
 }
-
-.ai-float-actions button:hover {
-  background: rgba(255,255,255,0.15);
-  color: white;
-}
+.ai-float-actions button:hover { background: rgba(255,255,255,0.15); color: white; }
 
 .ai-float-selected-text {
   padding: 8px 14px;
@@ -57,6 +47,13 @@
   font-style: italic;
   border-bottom: 1px solid #eee;
   line-height: 1.4;
+}
+
+.ai-float-meta {
+  padding: 4px 14px 6px;
+  font-size: 11px;
+  color: #aaa;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .ai-float-messages {
@@ -77,28 +74,9 @@
   max-width: 90%;
   word-break: break-word;
 }
-
-.ai-msg-user {
-  background: #1a1a2e;
-  border-radius: 12px 12px 0 0;
-  color: white;
-  align-self: flex-end;
-}
-
-.ai-msg-assistant {
-  background: #f0f4ff;
-  color: #333;
-  align-self: flex-start;
-  border: 1px solid #dde5ff;
-}
-
-.ai-msg-system {
-  background: #fff3f3;
-  color: #c0392b;
-  font-size: 12px;
-  align-self: center;
-  border: 1px solid #ffd5d5;
-}
+.ai-msg-user { background: #1a1a2e; color: white; align-self: flex-end; }
+.ai-msg-assistant { background: #f0f4ff; color: #333; align-self: flex-start; border: 1px solid #dde5ff; }
+.ai-msg-system { background: #fff3f3; color: #c0392b; font-size: 12px; align-self: center; border: 1px solid #ffd5d5; border-radius: 6px; }
 
 .ai-float-input-area {
   display: flex;
@@ -118,16 +96,11 @@
   outline: none;
   font-family: inherit;
   line-height: 1.5;
-  transition: border 0.2s;
 }
-
-#ai-input:focus {
-  border-color: #1a1a2e;
-}
+#ai-input:focus { border-color: #1a1a2e; }
 
 #ai-send {
   background: #1a1a2e;
-  border-radius: 12px 12px 0 0;
   color: white;
   border: none;
   border-radius: 8px;
@@ -135,260 +108,108 @@
   font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.2s;
 }
-
-#ai-send:hover {
-  opacity: 0.85;
-}
+#ai-send:hover { opacity: 0.85; }
 
 .ai-float-footer {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   padding: 8px 14px;
   border-top: 1px solid #eee;
   background: #fafafa;
+  border-radius: 0 0 12px 12px;
+  flex-wrap: wrap;
 }
 
 .ai-float-footer button {
   flex: 1;
-  padding: 6px;
+  padding: 5px 4px;
   border: 1px solid #ddd;
   border-radius: 6px;
   background: white;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   color: #444;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
-.ai-float-footer button:hover {
-  background: #1a1a2e;
-  border-radius: 12px 12px 0 0;
-  color: white;
-  border-color: #1a1a2e;
+.ai-btn-clear-chat:hover { background: #e74c3c; color: white; border-color: #e74c3c; }
+.ai-btn-save-kb:hover { background: #4a6cf7; color: white; border-color: #4a6cf7; }
+.ai-btn-add-anchor:hover { background: #27ae60; color: white; border-color: #27ae60; }
+.ai-btn-save-both:hover { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+.ai-btn-export-md:hover { background: #27ae60; color: white; border-color: #27ae60; }
+.ai-btn-update-kb:hover { background: #4a6cf7; color: white; border-color: #4a6cf7; }
+.ai-btn-delete-knowledge:hover { background: #e74c3c; color: white; border-color: #e74c3c; }
+
+/* 模式选择 */
+.ai-mode-selector { padding: 10px 14px; }
+.ai-mode-label { font-size: 12px; color: #888; margin-bottom: 8px; }
+.ai-mode-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.ai-mode-tab {
+  flex: 1; padding: 6px; border: 1px solid #ddd; border-radius: 6px;
+  background: white; font-size: 12px; cursor: pointer; color: #555; transition: all 0.2s;
+}
+.ai-mode-tab.active { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+
+.ai-template-option {
+  padding: 8px 10px; border: 1px solid #eee; border-radius: 6px;
+  margin-bottom: 6px; font-size: 12px; color: #444; cursor: pointer;
+  line-height: 1.4; transition: all 0.2s;
+}
+.ai-template-option:hover { background: #f0f4ff; border-color: #c0ccff; }
+
+#ai-custom-area textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px;
+  font-size: 13px; resize: none; outline: none; font-family: inherit; box-sizing: border-box;
+}
+#ai-custom-area textarea:focus { border-color: #1a1a2e; }
+#ai-custom-send {
+  margin-top: 6px; width: 100%; padding: 7px; background: #1a1a2e;
+  color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px;
 }
 
-/* 下划线锚点样式 */
+/* 反馈界面 */
+.ai-feedback-body { padding: 14px; }
+.ai-feedback-tip { font-size: 12px; color: #888; margin-bottom: 14px; line-height: 1.5; }
+.ai-feedback-item { margin-bottom: 12px; }
+.ai-feedback-label { font-size: 12px; font-weight: 600; color: #333; margin-bottom: 6px; }
+.ai-feedback-value { font-size: 14px; color: #1a1a2e; font-weight: bold; }
+.ai-wechat {
+  background: #f0f4ff; border: 1px solid #c0ccff; border-radius: 6px;
+  padding: 8px 12px; font-size: 15px; letter-spacing: 1px; text-align: center;
+  cursor: pointer; user-select: all;
+}
+.ai-feedback-sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+.ai-feedback-divider { border-top: 1px solid #eee; margin: 12px 0; }
+.ai-feedback-body textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px;
+  font-size: 13px; resize: none; outline: none; font-family: inherit;
+  box-sizing: border-box; line-height: 1.5;
+}
+.ai-feedback-body textarea:focus { border-color: #1a1a2e; }
+#ai-feedback-send {
+  margin-top: 8px; width: 100%; padding: 8px; background: #1a1a2e;
+  color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px;
+}
+#ai-feedback-send:hover { opacity: 0.85; }
+.ai-feedback-thanks { color: #27ae60; font-size: 13px; text-align: center; margin-top: 10px; }
+
+/* 锚点 */
 .ai-reader-anchor {
   border-bottom: 2px solid #4a6cf7;
   cursor: pointer;
   transition: background 0.2s;
 }
+.ai-reader-anchor:hover { background: #e8edff; }
 
-.ai-reader-anchor:hover {
-  background: #e8edff;
-}
-
-/* 解释卡片样式 */
-.ai-reader-card {
-  position: fixed;
-  width: 300px;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-  padding: 14px;
-  z-index: 999999;
-  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-
-.ai-card-label {
-  font-size: 11px;
-  color: #999;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 6px;
-}
-
-.ai-card-query {
-  font-size: 12px;
-  color: #666;
-  font-style: italic;
-  margin-bottom: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eee;
-}
-
-.ai-card-content {
-  font-size: 13px;
-  color: #333;
-  line-height: 1.6;
-}
-
-.ai-card-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #999;
-  font-size: 14px;
-}
-
-.ai-card-close:hover {
-  color: #333;
-}
-
-/* 模式选择器 */
-.ai-mode-selector {
-  padding: 10px 14px;
-}
-
-.ai-mode-label {
-  font-size: 12px;
-  color: #888;
-  margin-bottom: 8px;
-}
-
-.ai-mode-tabs {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.ai-mode-tab {
-  flex: 1;
-  padding: 6px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
-  font-size: 12px;
-  cursor: pointer;
-  color: #555;
-  transition: all 0.2s;
-}
-
-.ai-mode-tab.active {
-  background: #1a1a2e;
-  border-radius: 12px 12px 0 0;
-  color: white;
-  border-color: #1a1a2e;
-}
-
-.ai-template-option {
-  padding: 8px 10px;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: #444;
-  cursor: pointer;
-  line-height: 1.4;
-  transition: all 0.2s;
-}
-
-.ai-template-option:hover {
-  background: #f0f4ff;
-  border-color: #c0ccff;
-}
-
-#ai-custom-area textarea {
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 13px;
-  resize: none;
-  outline: none;
-  font-family: inherit;
-  box-sizing: border-box;
-}
-
-#ai-custom-area textarea:focus {
-  border-color: #1a1a2e;
-}
-
-#ai-custom-send {
-  margin-top: 6px;
-  width: 100%;
-  padding: 7px;
-  background: #1a1a2e;
-  border-radius: 12px 12px 0 0;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-/* 可拖拽调整大小的角标 */
+/* resize手柄 */
 .ai-resizer {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 20px;
-  height: 20px;
+  bottom: 0; right: 0;
+  width: 20px; height: 20px;
   cursor: se-resize;
   background: linear-gradient(135deg, transparent 50%, #ccc 50%);
   border-radius: 0 0 12px 0;
+  z-index: 10;
 }
-
-#ai-reader-float {
-  position: relative;
-}
-
-.ai-float-meta {
-  padding: 4px 14px 6px;
-  font-size: 11px;
-  color: #aaa;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.ai-btn-anchor-all, .ai-btn-anchor-last {
-  flex: 1;
-  padding: 6px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
-  font-size: 12px;
-  cursor: pointer;
-  color: #444;
-  transition: all 0.2s;
-}
-
-.ai-btn-anchor-all:hover {
-  background: #1a1a2e;
-  color: white;
-  border-color: #1a1a2e;
-}
-
-.ai-btn-anchor-last:hover {
-  background: #4a6cf7;
-  color: white;
-  border-color: #4a6cf7;
-}
-
-.ai-btn-save-kb, .ai-btn-add-anchor, .ai-btn-save-both,
-.ai-btn-update-kb, .ai-btn-delete-knowledge {
-  flex: 1;
-  padding: 6px 4px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
-  font-size: 11px;
-  cursor: pointer;
-  color: #444;
-  transition: all 0.2s;
-}
-
-.ai-btn-save-kb:hover { background: #4a6cf7; color: white; border-color: #4a6cf7; }
-.ai-btn-add-anchor:hover { background: #27ae60; color: white; border-color: #27ae60; }
-.ai-btn-save-both:hover { background: #1a1a2e; color: white; border-color: #1a1a2e; }
-.ai-btn-update-kb:hover { background: #4a6cf7; color: white; border-color: #4a6cf7; }
-.ai-btn-delete-knowledge:hover { background: #e74c3c; color: white; border-color: #e74c3c; }
-
-.ai-btn-clear-chat, .ai-btn-export-kb {
-  flex: 1;
-  padding: 6px 4px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
-  font-size: 11px;
-  cursor: pointer;
-  color: #444;
-  transition: all 0.2s;
-}
-.ai-btn-clear-chat:hover { background: #e74c3c; color: white; border-color: #e74c3c; }
-.ai-btn-export-kb:hover { background: #27ae60; color: white; border-color: #27ae60; }
