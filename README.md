@@ -146,6 +146,7 @@ If you encounter any issues or have feature suggestions, feel free to reach out:
 
 | 版本 | 更新内容 |
 |---|---|
+| v3.0 | 自定义 API Base URL 与模型；Markdown 渲染；选择性保存对话；AI 学习分析（总结、复习提纲、知识盲区、学习报告）及历史导出；锚点数据同步优化；Enter 发送、Shift+Enter 换行 |
 | v2.0 | 下划线持久化；埋点上报；反馈入口；Markdown 导出；popup 知识库和数据面板 |
 | v1.8 | 修复 resize 手柄；豆包、Gemini 兼容验证 |
 | v1.5–1.7 | 保存交互重设计；完整对话历史存档；删除同步移除锚点 |
