@@ -213,3 +213,42 @@
   border-radius: 0 0 12px 0;
   z-index: 10;
 }
+
+/* 选择性保存弹窗 */
+.ai-save-dialog {
+  margin: 0 14px 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fafafa;
+}
+.ai-save-dialog-title { font-size: 13px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+.ai-save-dialog-tip { font-size: 11px; color: #888; margin-bottom: 8px; }
+.ai-save-msg-list { max-height: 140px; overflow-y: auto; margin-bottom: 8px; }
+.ai-save-msg-item {
+  display: flex; align-items: flex-start; gap: 6px;
+  padding: 5px 0; border-bottom: 1px solid #f0f0f0;
+  cursor: pointer; font-size: 11px;
+}
+.ai-save-msg-item:last-child { border-bottom: none; }
+.ai-save-msg-role {
+  font-weight: 600; color: #1a1a2e; white-space: nowrap;
+  background: #e8edff; padding: 1px 5px; border-radius: 4px; font-size: 10px;
+}
+.ai-save-msg-content { color: #444; flex: 1; line-height: 1.4; }
+.ai-save-dialog-btns { display: flex; gap: 6px; }
+.ai-save-cancel, .ai-save-confirm {
+  flex: 1; padding: 6px; border-radius: 6px;
+  font-size: 12px; cursor: pointer; border: 1px solid #ddd;
+}
+.ai-save-cancel { background: white; color: #666; }
+.ai-save-cancel:hover { background: #f0f0f0; }
+.ai-save-confirm { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+.ai-save-confirm:hover { opacity: 0.85; }
+
+/* markdown渲染样式 */
+.ai-msg-assistant p { margin: 0 0 6px; }
+.ai-msg-assistant ul, .ai-msg-assistant ol { margin: 4px 0; padding-left: 16px; }
+.ai-msg-assistant li { margin-bottom: 3px; }
+.ai-msg-assistant strong { color: #1a1a2e; }
+.ai-msg-assistant code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 12px; }

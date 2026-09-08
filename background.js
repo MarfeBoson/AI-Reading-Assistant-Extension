@@ -13,11 +13,8 @@ chrome.runtime.onInstalled.addListener(() => {
     title: "AI 解释选中内容",
     contexts: ["selection"]
   });
-  
   chrome.storage.local.get(["userId"], (result) => {
-    if (!result.userId) {
-      chrome.storage.local.set({ userId: generateId() });
-    }
+    if (!result.userId) chrome.storage.local.set({ userId: generateId() });
   });
 });
 
@@ -31,32 +28,25 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 });
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  // 1. 独立下载通道：无视维基百科安全墙
   if (request.action === "download_md") {
-    chrome.downloads.download({
-      url: request.url,
-      filename: request.filename,
-      saveAs: true
-    });
+    chrome.downloads.download({ url: request.url, filename: request.filename, saveAs: true });
     return true;
   }
 
-  // 2. 独立数据上报通道：本地+云端双端同步
   if (request.action === "trackEvent") {
     chrome.storage.local.get(["userId", "analytics"], (result) => {
       const payload = {
         ts: new Date().toISOString(),
         event: request.event,
         data: request.data || {},
-        url: sender.tab ? sender.tab.url : "unknown",
+        url: sender.tab ? new URL(sender.tab.url).hostname : "unknown",
         userId: result.userId || "unknown",
         sessionId: currentSessionId
       };
-
-      const analyticsArray = result.analytics || [];
-      analyticsArray.push(payload);
-      chrome.storage.local.set({ analytics: analyticsArray });
-
+      const analytics = result.analytics || [];
+      analytics.push(payload);
+      if (analytics.length > 1000) analytics.splice(0, analytics.length - 1000);
+      chrome.storage.local.set({ analytics });
       fetch(TRACKING_URL, {
         method: "POST",
         mode: "no-cors",
@@ -67,9 +57,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true;
   }
 
-  // 3. AI 提问通道（你原本好用的原生逻辑，原封不动保留）
   if (request.action === "callDeepSeek") {
-    callDeepSeekAPI(request.messages, request.apiKey)
+    callModelAPI(request.messages, request.apiKey, request.baseUrl, request.model)
       .then(response => sendResponse({ success: true, data: response }))
       .catch(error => sendResponse({ success: false, error: error.message }));
     return true;
@@ -90,23 +79,25 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
-async function callDeepSeekAPI(messages, apiKey) {
-  const response = await fetch(DEEPSEEK_API_URL, {
+async function callModelAPI(messages, apiKey, baseUrl, model) {
+  const url = (baseUrl || "https://api.deepseek.com") + "/chat/completions";
+  const modelName = model || "deepseek-chat";
+
+  const response = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${apiKey}`
     },
     body: JSON.stringify({
-      model: "deepseek-chat",
-      messages: messages,
+      model: modelName,
+      messages,
       max_tokens: 800,
       stream: false
     })
   });
 
   if (!response.ok) throw new Error(`API请求失败: ${response.status}`);
-
   const data = await response.json();
   return {
     content: data.choices[0].message.content,

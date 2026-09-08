@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <style>
-    body { width: 320px; padding: 0; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 13px; color: #333; }
+    body { width: 340px; padding: 0; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 13px; color: #333; }
     .tab-bar { display: flex; background: #1a1a2e; }
-    .tab { flex: 1; padding: 10px; text-align: center; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 12px; border: none; background: none; }
+    .tab { flex: 1; padding: 10px 4px; text-align: center; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 11px; border: none; background: none; }
     .tab.active { color: white; border-bottom: 2px solid white; }
     .panel { display: none; padding: 14px; }
     .panel.active { display: block; }
     label { display: block; margin-bottom: 4px; font-size: 11px; color: #888; }
-    input, textarea { width: 100%; padding: 7px 9px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; box-sizing: border-box; outline: none; font-family: inherit; }
-    input:focus, textarea:focus { border-color: #1a1a2e; }
+    input, textarea, select { width: 100%; padding: 7px 9px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; box-sizing: border-box; outline: none; font-family: inherit; }
+    input:focus, textarea:focus, select:focus { border-color: #1a1a2e; }
     .btn { margin-top: 8px; width: 100%; padding: 7px; background: #1a1a2e; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; }
     .btn:hover { opacity: 0.85; }
-    .btn-outline { background: white; color: #1a1a2e; border: 1px solid #1a1a2e; margin-top: 6px; }
-    .btn-danger { background: #e74c3c; margin-top: 6px; }
+    .btn-outline { background: white; color: #1a1a2e; border: 1px solid #1a1a2e; }
+    .btn-danger { background: #e74c3c; color: white; border: none; }
+    .btn-green { background: #27ae60; color: white; border: none; }
     .saved { color: #27ae60; font-size: 11px; margin-top: 4px; display: none; }
     .tip { margin-top: 8px; font-size: 10px; color: #aaa; line-height: 1.5; }
     h4 { margin: 12px 0 6px; font-size: 12px; color: #555; border-top: 1px solid #eee; padding-top: 10px; }
@@ -23,49 +24,97 @@
     .template-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .del-btn { background: none; border: none; color: #ccc; cursor: pointer; font-size: 12px; padding: 0 4px; }
     .del-btn:hover { color: #e74c3c; }
-    #kb-list { max-height: 200px; overflow-y: auto; }
-    .kb-item { padding: 8px; border: 1px solid #eee; border-radius: 6px; margin-bottom: 6px; cursor: pointer; }
-    .kb-item:hover { background: #f0f4ff; }
-    .kb-item-key { font-size: 12px; font-weight: 600; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #kb-list { max-height: 180px; overflow-y: auto; margin-bottom: 8px; }
+    .kb-item { padding: 8px; border: 1px solid #eee; border-radius: 6px; margin-bottom: 6px; position: relative; }
+    .kb-item-key { font-size: 12px; font-weight: 600; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 20px; }
     .kb-item-meta { font-size: 10px; color: #aaa; margin-top: 2px; }
+    .kb-del { position: absolute; top: 6px; right: 6px; background: none; border: none; color: #ccc; cursor: pointer; font-size: 12px; }
+    .kb-del:hover { color: #e74c3c; }
     .kb-empty { font-size: 12px; color: #aaa; text-align: center; padding: 20px; }
     .stats-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
     .stats-val { font-weight: 600; color: #1a1a2e; }
+    .skill-list { margin-bottom: 8px; }
+    .skill-btn { display: block; width: 100%; padding: 8px 10px; border: 1px solid #eee; border-radius: 6px; margin-bottom: 6px; background: white; font-size: 12px; cursor: pointer; text-align: left; color: #333; transition: all 0.2s; }
+    .skill-btn:hover { background: #f0f4ff; border-color: #c0ccff; }
+    #skill-result { margin-top: 8px; padding: 10px; background: #f9f9f9; border-radius: 6px; font-size: 12px; line-height: 1.6; max-height: 200px; overflow-y: auto; display: none; white-space: pre-wrap; }
+    .skill-loading { color: #888; font-style: italic; }
+    .model-row { display: flex; gap: 6px; }
+    .model-row input { flex: 1; }
   </style>
 </head>
 <body>
   <div class="tab-bar">
     <button class="tab active" data-tab="settings">⚙️ 设置</button>
     <button class="tab" data-tab="knowledge">📚 知识库</button>
+    <button class="tab" data-tab="skills">🤖 AI分析</button>
     <button class="tab" data-tab="stats">📊 数据</button>
   </div>
 
   <!-- 设置面板 -->
   <div class="panel active" id="tab-settings">
-    <label>DeepSeek API Key</label>
+    <label>API Key</label>
     <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx">
-    <button class="btn" id="save">保存 Key</button>
+
+    <h4>模型设置</h4>
+    <label>模型提供商</label>
+    <select id="provider">
+      <option value="deepseek">DeepSeek（默认）</option>
+      <option value="qwen">通义千问 Qwen</option>
+      <option value="moonshot">Moonshot Kimi</option>
+      <option value="custom">自定义</option>
+    </select>
+    <div id="custom-model-area" style="display:none;margin-top:6px;">
+      <label>API Base URL</label>
+      <input type="text" id="baseUrl" placeholder="https://api.example.com">
+      <label style="margin-top:6px;">模型名称</label>
+      <input type="text" id="modelName" placeholder="gpt-3.5-turbo">
+    </div>
+
+    <button class="btn" id="save" style="margin-top:10px;">保存设置</button>
     <div class="saved" id="saved-tip">✓ 已保存</div>
 
-    <h4>提问模板管理</h4>
+    <h4>提问模板</h4>
     <div id="template-list"></div>
     <textarea id="new-template" placeholder="添加新模板..." rows="2" style="margin-top:8px;"></textarea>
-    <button class="btn btn-outline" id="add-template">添加模板</button>
+    <button class="btn btn-outline" id="add-template" style="margin-top:6px;">添加模板</button>
 
-    <div class="tip">选中文字后右键选择「AI 解释选中内容」即可使用。Chrome 和 Edge 均支持。</div>
+    <div class="tip">选中文字后右键「AI 解释选中内容」即可使用。Chrome 和 Edge 均支持。</div>
   </div>
 
   <!-- 知识库面板 -->
   <div class="panel" id="tab-knowledge">
     <div id="kb-list"></div>
     <button class="btn btn-outline" id="export-md">导出为 Markdown</button>
-    <button class="btn btn-danger" id="clear-kb">清空知识库</button>
+    <button class="btn btn-danger" id="clear-kb" style="margin-top:6px;">清空知识库</button>
+  </div>
+
+  <!-- AI分析面板 -->
+  <div class="panel" id="tab-skills">
+    <div class="skill-list">
+      <button class="skill-btn" data-skill="summary">📝 提取核心概念</button>
+      <button class="skill-btn" data-skill="review">📖 生成复习提纲</button>
+      <button class="skill-btn" data-skill="gap">🔍 发现知识盲区</button>
+      <button class="skill-btn" data-skill="report">📊 本周学习报告</button>
+    </div>
+    <details>
+      <summary style="font-size:11px;color:#888;cursor:pointer;margin-bottom:8px;">自定义分析指令</summary>
+      <textarea id="custom-skill" placeholder="输入你的分析要求，例如：帮我整理出所有涉及计算机网络的概念..." rows="3"></textarea>
+      <button class="btn btn-outline" id="run-custom-skill" style="margin-top:6px;">执行自定义分析</button>
+    </details>
+    <div id="skill-result"></div>
+    <div id="skill-history" style="display:none;margin-top:8px;">
+      <div style="font-size:11px;color:#888;margin-bottom:6px;">历史分析记录</div>
+      <div id="skill-history-list" style="max-height:150px;overflow-y:auto;"></div>
+      <button class="btn btn-outline" id="export-all-analysis" style="margin-top:6px;">导出全部分析</button>
+      <button class="btn btn-danger" id="clear-analysis" style="margin-top:6px;">清空历史</button>
+    </div>
+    <button class="btn btn-outline" id="toggle-history" style="margin-top:8px;">查看历史分析</button>
   </div>
 
   <!-- 数据面板 -->
   <div class="panel" id="tab-stats">
     <div id="stats-content"></div>
-    <button class="btn btn-outline" id="export-stats">导出原始数据</button>
+    <button class="btn btn-outline" id="export-stats" style="margin-top:8px;">导出原始数据</button>
   </div>
 
   <script src="popup.js"></script>

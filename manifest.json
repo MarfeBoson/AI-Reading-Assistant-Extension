@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI阅读助手",
-  "version": "1.0",
-  "description": "划词右键调用AI解释，悬浮窗内追问，不打断阅读体验",
+  "version": "2.0",
+  "description": "划词右键调用AI解释，悬浮窗内追问，知识库沉淀，不打断阅读体验",
   "permissions": [
     "contextMenus",
     "storage",
@@ -20,7 +20,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "js": ["marked.min.js", "content.js"],
       "css": ["styles.css"]
     }
   ],
